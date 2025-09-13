@@ -1,19 +1,17 @@
-version: '3.8'
-
 services:
   # NestJS Application
-  app:
+  backend:
     build:
       context: .
       dockerfile: Dockerfile
     container_name: css-battle-app
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "3001:3000"
     environment:
       - NODE_ENV=production
       - PORT=3000
-      - MONGODB_URI=mongodb://mongo:27017/css-battle
+      - MONGODB_URI=mongodb://admin:strongpassword123@mongo:27017/css-battle?authSource=admin
       - JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
     depends_on:
       - mongo
@@ -51,7 +49,7 @@ services:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
       - ./ssl:/etc/nginx/ssl:ro
     depends_on:
-      - app
+      - backend
     networks:
       - css-battle-network
 
