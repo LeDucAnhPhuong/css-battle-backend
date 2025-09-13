@@ -41,11 +41,6 @@ const storage = diskStorage({
 export class UploadController {
   constructor(private configService: ConfigService) {}
 
-  private getFullUrl(req: Request, path: string): string {
-    const baseUrl = this.configService.get<string>('BASE_URL') || 
-                   `${req.protocol}://${req.get('host')}`;
-    return `${baseUrl}${path}`;
-  }
   @Post('image')
   @ApiOperation({ summary: 'Upload an image file' })
   @ApiConsumes('multipart/form-data')
@@ -76,14 +71,12 @@ export class UploadController {
       throw new BadRequestException('No file uploaded');
     }
 
-    const fullUrl = this.getFullUrl(req, `/upload/image/${file.filename}`);
-
     return {
       message: 'File uploaded successfully',
       filename: file.filename,
       originalName: file.originalname,
       size: file.size,
-      url: fullUrl,
+      url: `http://api.kul-local.me//upload/image/${file.filename}`,
     };
   }
 
